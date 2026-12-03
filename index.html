@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fysik 1a – Provutmaningen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<!-- Toppbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-sm shrink-0">Φ</div>
+                <div class="min-w-0">
+                    <h1 id="hdr-title" class="font-extrabold text-slate-900 text-base sm:text-lg truncate">Fysik 1a – Provutmaningen</h1>
+                    <p id="hdr-subtitle" class="text-[11px] font-medium text-slate-500 hidden sm:block">Interaktiv provträning med E/C/A-poäng &amp; värdesiffror</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="hdr-timer" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-xs sm:text-sm">⏱ 00:00</span>
+                <button type="button" id="btn-toggle-constants" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                    📐 Konstanter
+                </button>
+                <button type="button" id="btn-open-admin" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                    ⚙️ Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Utfällbar Konstanter & Formler-panel -->
+    <div id="constants-drawer" class="hidden bg-indigo-950 text-indigo-50 border-b border-indigo-800 shadow-inner">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Konstanter &amp; Grundformler (Fysik 1a)</h2>
+                <button type="button" id="btn-close-constants" class="text-xs text-indigo-300 hover:text-white font-semibold">Stäng ✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                <div class="bg-indigo-900/60 p-2.5 rounded-xl border border-indigo-800">
+                    <div class="font-bold text-indigo-200 mb-1">Konstanter</div>
+                    <div>g = 9,82 m/s² &nbsp;|&nbsp; p₀ = 101,3 kPa</div>
+                    <div>c<sub>vatten</sub> = 4,18 kJ/(kg·K) &nbsp;|&nbsp; l<sub>smält</sub> = 334 kJ/kg</div>
+                    <div>c<sub>stål</sub> = 0,46 kJ/(kg·K) &nbsp;|&nbsp; ρ<sub>vatten</sub> = 1000 kg/m³</div>
+                    <div>G = 6,67·10⁻¹¹ N·m²/kg²</div>
+                </div>
+                <div class="bg-indigo-900/60 p-2.5 rounded-xl border border-indigo-800">
+                    <div class="font-bold text-indigo-200 mb-1">Rörelse &amp; Krafter</div>
+                    <div>a = Δv / Δt &nbsp;|&nbsp; v² − v₀² = 2as</div>
+                    <div>F = m·a &nbsp;|&nbsp; F<sub>g</sub> = m·g &nbsp;|&nbsp; F·Δt = Δp</div>
+                    <div>F = G·(m₁·m₂)/r² &nbsp;|&nbsp; p = m·v</div>
+                </div>
+                <div class="bg-indigo-900/60 p-2.5 rounded-xl border border-indigo-800">
+                    <div class="font-bold text-indigo-200 mb-1">Energi, Värme &amp; Tryck</div>
+                    <div>W = F·s·cos(α) &nbsp;|&nbsp; E<sub>k</sub> = mv²/2 &nbsp;|&nbsp; E = P·t</div>
+                    <div>E = c·m·ΔT &nbsp;|&nbsp; E = l<sub>s</sub>·m &nbsp;|&nbsp; η = E<sub>nyttig</sub>/E<sub>tillförd</sub></div>
+                    <div>p = p₀ + ρ·g·h &nbsp;|&nbsp; F<sub>lyft</sub> = ρ·V·g</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Huvudinnehåll -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== STARTSKÄRM ==================== -->
+        <section id="view-start" class="fade-in space-y-6 hidden">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs">Fysik 1a</span>
+                    <span id="badge-config-source" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-bold text-xs">📊 Synkad med Google Kalkylark (Enkel: 10, Svår: 10)</span>
+                </div>
+                <h2 id="start-title" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Fysik 1a – Provutmaningen</h2>
+                <p id="start-welcome" class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">Välj svårighetsnivå nedan för att starta. Varje omgång slumpar nya fysikuppgifter och testar både räkning och värdesiffror. Facit visas först efter inlämning, då du även kan spara ditt resultat till klassens topplista.</p>
+
+                <!-- Aktiva områden -->
+                <div class="mt-4 flex flex-wrap gap-1.5" id="start-areas-pills"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Rörelse &amp; Krafter</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Energi, Arbete &amp; Effekt</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Värme &amp; Termodynamik</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Tryck &amp; Arkimedes princip</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Impuls &amp; Gravitation</span></div>
+
+                <!-- Tidsgräns-info -->
+                <div id="start-timelimit-info" class="hidden mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold"></div>
+
+                <!-- Nivåkort (Enbart Enkel och Svår) -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button type="button" id="btn-start-enkel" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 hover:border-emerald-500 hover:shadow-md transition flex items-center justify-center text-center">
+                        <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight">Enkel</span>
+                    </button>
+
+                    <button type="button" id="btn-start-svar" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border-2 border-indigo-200 hover:border-indigo-500 hover:shadow-md transition flex items-center justify-center text-center">
+                        <span class="text-xl sm:text-2xl font-black text-indigo-800 tracking-tight">Svår</span>
+                    </button>
+                </div>
+
+                <!-- Inställningskod från lärare -->
+                <div class="mt-5 pt-4 border-t border-slate-100">
+                    <button type="button" id="btn-toggle-code-box" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">
+                        🔑 Har du fått en inställningskod från din lärare?
+                    </button>
+                    <div id="code-box" class="hidden mt-2.5 flex flex-col sm:flex-row gap-2 max-w-lg">
+                        <input type="text" id="input-teacher-code" placeholder="Klistra in F1A-kod här..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-indigo-500">
+                        <button type="button" id="btn-apply-teacher-code" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+                            Aktivera kod
+                        </button>
+                    </div>
+                    <p id="code-box-msg" class="hidden mt-1.5 text-xs font-bold"></p>
+                </div>
+            </div>
+
+            <!-- Topplista -->
+            <div id="leaderboard-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-lg font-extrabold text-slate-900">🏆 Klassens topplista</h3>
+                            <span id="lb-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[11px]">☁️ Gemensam lista (0 st)</span>
+                            <button type="button" id="btn-refresh-lb" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] transition" title="Uppdatera topplistan">🔄 Uppdatera</button>
+                        </div>
+                        <p class="text-xs text-slate-500">Sorteras efter högst andel rätt, därefter snabbast tid.</p>
+                    </div>
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start">
+                        <button type="button" data-lb-tab="enkel" class="lb-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm">Enkel</button>
+                        <button type="button" data-lb-tab="svar" class="lb-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Svår</button>
+                    </div>
+                </div>
+                <div id="leaderboard-list" class="space-y-2"><div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">Inga resultat registrerade på nivån <strong>Enkel</strong> ännu. Bli först!</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== PROVSKÄRM ==================== -->
+        <section id="view-quiz" class="hidden fade-in space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-2 flex-wrap" id="quiz-nav-pills"></div>
+                <div class="text-xs font-bold text-slate-500" id="quiz-progress-text">Uppgift 1 av 5</div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="q-area-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs">Område</span>
+                        <span id="q-level-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono font-bold text-xs">(2/0/0)</span>
+                    </div>
+                    <span id="q-num-label" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Uppgift 1</span>
+                </div>
+
+                <div id="q-text" class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium"></div>
+                <div id="q-svg-container" class="hidden flex justify-center py-2"></div>
+                <div id="q-parts-container" class="space-y-4 pt-2"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+                <button type="button" id="btn-prev-q" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-sm transition disabled:opacity-40">
+                    ← Föregående
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="btn-next-q" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                        Nästa →
+                    </button>
+                    <button type="button" id="btn-submit-quiz" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+                        Lämna in provet ✓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RESULTAT & FACIT ==================== -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span id="res-level-pill" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs uppercase">Nivå</span>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-black text-slate-900">Prov inlämnat!</h2>
+                        <p id="res-summary-text" class="mt-1 text-slate-600 text-sm sm:text-base"></p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-center px-5 py-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <div id="res-percent" class="text-3xl font-black text-indigo-700">0%</div>
+                            <div class="text-[11px] font-bold text-indigo-900/70 uppercase">Resultat</div>
+                        </div>
+                        <div class="text-center px-5 py-3 rounded-2xl bg-slate-100 border border-slate-200">
+                            <div id="res-eca" class="text-lg font-mono font-black text-slate-800">(0/0/0)</div>
+                            <div id="res-eca-max" class="text-[11px] font-bold text-slate-500">av (0/0/0)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spara till topplistan (Namn & Klass EFTER inlämning) -->
+                <div id="res-save-lb-box" class="mt-6 pt-6 border-t border-slate-200">
+                    <h3 class="text-sm font-extrabold text-slate-900 mb-1">🏆 Spara ditt resultat till klassens topplista</h3>
+                    <p class="text-xs text-slate-500 mb-3">Fyll i ditt namn och din klass nedan för att registrera poängen.</p>
+                    <form id="form-save-score" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="res-input-name" required="" maxlength="30" placeholder="Ditt namn (t.ex. Alex S)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                        <input type="text" id="res-input-class" required="" maxlength="15" placeholder="Klass (t.ex. NA25A)" class="sm:w-40 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                        <button type="submit" id="btn-save-score" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                            Spara resultat
+                        </button>
+                    </form>
+                    <p id="res-save-msg" class="hidden mt-2 text-xs font-bold text-emerald-700"></p>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button type="button" id="btn-play-again" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+                        🔄 Ny omgång (samma nivå)
+                    </button>
+                    <button type="button" id="btn-back-start" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        ← Till startskärmen
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 px-1">📋 Facit &amp; lösningar</h3>
+                <div id="res-facit-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== ADMIN-PANEL ==================== -->
+        <section id="view-admin" class="fade-in space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase">Lärarläge</span>
+                        <h2 class="mt-1 text-2xl font-black text-slate-900">Admin – Anpassa spelet</h2>
+                    </div>
+                    <button type="button" id="btn-close-admin" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        ← Tillbaka till spelet
+                    </button>
+                </div>
+
+                <div class="mt-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Spelets titel</label>
+                            <input type="text" id="adm-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Välkomstmeddelande (valfritt)</label>
+                            <input type="text" id="adm-welcome" placeholder="T.ex. Lycka till inför fredagens prov!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <label class="text-xs font-bold uppercase text-emerald-800">Antal uppgifter – Enkel</label>
+                                <span id="adm-count-enkel-val" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-lg">10 st</span>
+                            </div>
+                            <input type="range" id="adm-count-enkel" min="1" max="15" value="5" class="w-full">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Svårighetsprofil – Enkel</label>
+                                <select id="adm-profile-enkel" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                                    <option value="e_only">Endast E-nivå</option>
+                                    <option value="ec_default">Standard Enkel (Primärt E + lite C)</option>
+                                    <option value="ca_default">C &amp; A-nivå</option>
+                                    <option value="a_focus">Fokus A-nivå</option>
+                                    <option value="all">Blandat (alla nivåer)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <label class="text-xs font-bold uppercase text-indigo-800">Antal uppgifter – Svår</label>
+                                <span id="adm-count-svar-val" class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-lg">10 st</span>
+                            </div>
+                            <input type="range" id="adm-count-svar" min="1" max="15" value="5" class="w-full">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Svårighetsprofil – Svår</label>
+                                <select id="adm-profile-svar" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                                    <option value="e_only">Endast E-nivå</option>
+                                    <option value="ec_default">Primärt E + lite C</option>
+                                    <option value="ca_default">Standard Svår (C &amp; A-nivå)</option>
+                                    <option value="a_focus">Fokus A-nivå</option>
+                                    <option value="all">Blandat (alla nivåer)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="text-xs font-bold uppercase text-slate-600">Exakta provfrågor</label>
+                                <span id="adm-exact-ratio-val" class="text-xs font-extrabold text-indigo-700">20 %</span>
+                            </div>
+                            <input type="range" id="adm-exact-ratio" min="0" max="100" step="10" value="20" class="w-full">
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tidsgräns (min, 0 = ingen)</label>
+                            <input type="number" id="adm-timelimit" min="0" max="120" value="0" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Avrundningstolerans</label>
+                            <select id="adm-tolerance" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm">
+                                <option value="0.01">Strikt (±1 %)</option>
+                                <option value="0.02">Normal (±2 %)</option>
+                                <option value="0.05">Generös (±5 %)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Aktiva arbetsområden</label>
+                        <div id="adm-areas-box" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"><label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" value="Rörelse &amp; Krafter" checked="" class="adm-area-chk w-4 h-4 accent-indigo-600"> Rörelse &amp; Krafter
+                </label><label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" value="Energi, Arbete &amp; Effekt" checked="" class="adm-area-chk w-4 h-4 accent-indigo-600"> Energi, Arbete &amp; Effekt
+                </label><label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" value="Värme &amp; Termodynamik" checked="" class="adm-area-chk w-4 h-4 accent-indigo-600"> Värme &amp; Termodynamik
+                </label><label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" value="Tryck &amp; Arkimedes princip" checked="" class="adm-area-chk w-4 h-4 accent-indigo-600"> Tryck &amp; Arkimedes princip
+                </label><label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" value="Impuls &amp; Gravitation" checked="" class="adm-area-chk w-4 h-4 accent-indigo-600"> Impuls &amp; Gravitation
+                </label></div>
+                        <p id="adm-areas-error" class="hidden mt-1.5 text-xs font-bold text-rose-600">Välj minst ett arbetsområde.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="adm-show-constants" class="w-4 h-4 accent-indigo-600"> Visa Konstanter &amp; Formler
+                        </label>
+                        <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="adm-show-lb" class="w-4 h-4 accent-indigo-600"> Visa Topplista
+                        </label>
+                        <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="adm-show-source" class="w-4 h-4 accent-indigo-600"> Visa tagg (Exakt / Ny variant) i facit
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" id="btn-save-admin" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition">
+                            💾 Spara inställningar
+                        </button>
+                        <button type="button" id="btn-reset-admin" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                            Återställ standard
+                        </button>
+                    </div>
+                    <p id="admin-save-status" class="hidden text-xs font-bold"></p>
+                </div>
+
+                <!-- Dela & Google Kalkylark-synk -->
+                <div class="mt-8 pt-6 border-t border-slate-200 space-y-4">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Dela med eleverna &amp; Google Sites</h3>
+
+                    <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-extrabold text-sky-950 uppercase tracking-wider mb-0.5">📊 Google Kalkylark-synk (perfekt för Google Sites)</div>
+                                <p class="text-xs text-sky-900/85">Styr spelet direkt från ditt Google Kalkylark utan att ändra HTML-filen igen. Ladda ner mallen, importera i Google Kalkylark och se till att arket är delat/publicerat på webben.</p>
+                            </div>
+                            <button type="button" id="btn-download-sheet-template" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-800 font-bold text-xs shadow-sm transition shrink-0">
+                                ⬇ Ladda ner kalkylarksmall (.csv)
+                            </button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="adm-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..." class="flex-1 px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-xs font-mono text-slate-700 outline-none focus:border-sky-500">
+                            <button type="button" id="btn-test-sheet" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition shrink-0">
+                                🔄 Testa &amp; hämta nu
+                            </button>
+                        </div>
+                        <p id="sheet-sync-status" class="hidden text-xs font-bold"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-violet-50/80 border border-violet-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-extrabold text-violet-950 uppercase tracking-wider mb-0.5">🏆 Gemensam topplista i Google Kalkylark / Excel</div>
+                                <p class="text-xs text-violet-900/85">Klistra in Apps Script-koden i ditt Google Kalkylark (<em>Tillägg → Apps Script</em>), driftsätt som webbapp (<em>Alla</em>) och klistra in webbapp-länken nedan så sparas alla elevers resultat i fliken <strong>Topplista</strong>.</p>
+                            </div>
+                            <button type="button" id="btn-copy-apps-script" class="px-3.5 py-2 rounded-xl bg-white hover:bg-violet-100 border border-violet-300 text-violet-800 font-bold text-xs shadow-sm transition shrink-0">
+                                📋 Kopiera Apps Script-kod
+                            </button>
+                        </div>
+                        <p id="apps-script-copy-status" class="hidden text-xs font-bold text-emerald-700"></p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="adm-apps-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 rounded-xl border border-violet-200 bg-white text-xs font-mono text-slate-700 outline-none focus:border-violet-500">
+                            <button type="button" id="btn-test-apps-script" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition shrink-0">
+                                🔄 Testa &amp; hämta topplista
+                            </button>
+                        </div>
+                        <p id="apps-script-sync-status" class="hidden text-xs font-bold"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider mb-0.5">📄 Ladda ner färdig elevfil (.html)</div>
+                            <p class="text-xs text-emerald-900/80">Bakar in dina valda inställningar (inklusive Google Kalkylark-länken) som ny standard direkt i filen. Klar att bädda in på Google Sites eller dela via Classroom.</p>
+                        </div>
+                        <button type="button" id="btn-download-student-html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition shrink-0">
+                            ⬇ Ladda ner elevfil (.html)
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3">
+                        <div>
+                            <div class="text-xs font-extrabold text-indigo-950 uppercase tracking-wider mb-0.5">🚀 GitHub Pages – Uppdelade filer (enklast att redigera)</div>
+                            <p class="text-xs text-indigo-900/85">Ladda ner projektet uppdelat i 4 små, lättlästa filer med dina kalkylarkslänkar inbakade. Ladda upp dem i ett GitHub-repo, aktivera <strong>Settings → Pages</strong> och bädda in länken på Google Sites.</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button type="button" id="btn-gh-index" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold text-xs shadow-sm transition">
+                                ⬇ index.html
+                            </button>
+                            <button type="button" id="btn-gh-style" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold text-xs shadow-sm transition">
+                                ⬇ style.css
+                            </button>
+                            <button type="button" id="btn-gh-questions" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold text-xs shadow-sm transition">
+                                ⬇ uppgifter.js
+                            </button>
+                            <button type="button" id="btn-gh-app" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold text-xs shadow-sm transition">
+                                ⬇ app.js
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">🔑 Inställningskod (F1A-kod)</div>
+                                <p class="text-xs text-slate-500">Fungerar överallt – även i förhandsgranskningen. Eleverna klistrar in koden på startskärmen.</p>
+                            </div>
+                            <button type="button" id="btn-create-share-code" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition shrink-0">
+                                Skapa &amp; kopiera kod
+                            </button>
+                        </div>
+                        <input type="text" id="adm-share-code-output" readonly="" class="hidden w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs text-slate-700">
+                        <p id="share-code-status" class="hidden text-xs font-bold text-emerald-700"></p>
+                    </div>
+                </div>
+
+                <!-- Hantera topplista -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Topplista &amp; Export</h3>
+                        <p class="text-xs text-slate-500">Exportera klassens sparade resultat till Excel eller rensa listan.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-export-lb-csv" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+                            ⬇ Exportera CSV
+                        </button>
+                        <button type="button" id="btn-clear-lb" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition">
+                            🗑 Rensa topplistan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODALER ==================== -->
+    <div id="modal-admin-auth" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">🔒 Lås upp Admin</h3>
+            <p class="text-xs text-slate-500 mt-1">Ange lärarkoden för att ändra inställningar.</p>
+            <form id="form-admin-auth" class="mt-4 space-y-3">
+                <input type="password" id="input-admin-pwd" placeholder="Skriv kod..." autocomplete="off" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                <p id="admin-auth-err" class="hidden text-xs font-bold text-rose-600">Fel kod. Försök igen.</p>
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="btn-cancel-auth" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Avbryt</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Lås upp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-confirm-submit" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">Lämna in provet?</h3>
+            <p id="confirm-submit-msg" class="text-sm text-slate-600 mt-1.5">När du lämnar in rättas dina svar och facit visas.</p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" id="btn-cancel-submit" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Fortsätt svara</button>
+                <button type="button" id="btn-do-submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Ja, lämna in</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-confirm-clear" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900">Rensa topplistan?</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Alla sparade resultat i webbläsaren tas bort permanent.</p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" id="btn-cancel-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Avbryt</button>
+                <button type="button" id="btn-do-clear" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs">Ja, rensa</button>
+            </div>
+        </div>
+    </div>
+    <script src="uppgifter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
