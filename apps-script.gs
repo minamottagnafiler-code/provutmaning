@@ -4,9 +4,15 @@
 // Den här filen körs INTE av GitHub. Den ska klistras in i Apps Script:
 //   1. Öppna kalkylarket → Tillägg/Extensions → Apps Script
 //   2. Ersätt koden med innehållet i den här filen och spara
-//   3. Distribuera → Hantera distributioner → Redigera (penna) →
-//      Version: "Ny version" → Distribuera
-//      (Behåll samma webbapp-URL, då behöver inget ändras i installningar.js)
+//   3. Distribuera → Ny distribution → typ "Webbapp" med inställningarna:
+//        Kör som:          Jag (ditt konto)
+//        Vem har åtkomst:  Alla (Anyone)   <-- ska INTE vara "Alla inom skola.lund.se"
+//                                              eller "Alla med Google-konto", annars
+//                                              får eleverna 401/inloggningssida
+//   4. Kopiera webbapp-URL:en (ska se ut som https://script.google.com/macros/s/.../exec,
+//      utan "/a/macros/skola.lund.se/") och klistra in den som appsScriptUrl i installningar.js
+//   5. Ändrar du koden senare: Distribuera → Hantera distributioner → Redigera →
+//      Version: "Ny version" → Distribuera (URL:en är oförändrad)
 //
 // Resultaten sparas på fliken "Topplista" (skapas automatiskt).
 // Kolumnen "Riktigt namn" ser bara du i kalkylarket – den skickas ALDRIG
@@ -14,11 +20,13 @@
 // som är djuret om eleven valt anonym.
 // ============================================================
 
+var SPREADSHEET_ID = "1rZZsDHA8axsQhNviKtdTb2mGO7HrL203Z8WfBcnPddg";
 var SHEET_NAME = "Topplista";
 var HEADERS = ["Datum", "Visningsnamn", "Riktigt namn", "Anonym", "Klass", "Nivå", "Procent", "E/C/A", "Sekunder"];
 
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  // openById fungerar även om scriptet inte är skapat inifrån kalkylarket
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
