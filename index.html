@@ -75,7 +75,7 @@
                 <p id="start-welcome" class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">Välj svårighetsnivå nedan för att starta. Varje omgång slumpar nya fysikuppgifter och testar både räkning och värdesiffror. Facit visas först efter inlämning, då du även kan spara ditt resultat till klassens topplista.</p>
 
                 <!-- Aktiva områden -->
-                <div class="mt-4 flex flex-wrap gap-1.5" id="start-areas-pills"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Rörelse &amp; Krafter</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Energi, Arbete &amp; Effekt</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Värme &amp; Termodynamik</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Tryck &amp; Arkimedes princip</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">Impuls &amp; Gravitation</span></div>
+                <div class="mt-4 flex flex-wrap gap-1.5" id="start-areas-pills"></div>
 
                 <!-- Tidsgräns-info -->
                 <div id="start-timelimit-info" class="hidden mt-4"><span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold"></span></div>
@@ -215,7 +215,8 @@
         </div>
     </div>
     <script src="uppgifter.js"></script>
-    <script src="installningar.js"></script>
+    <!-- Tidsstämpeln gör att webbläsaren alltid hämtar senaste versionen av inställningarna -->
+    <script>document.write('<script src="installningar.js?v=' + Date.now() + '"><\/script>');</script>
     <script src="app.js"></script>
 </body>
 </html>

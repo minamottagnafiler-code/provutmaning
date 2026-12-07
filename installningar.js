@@ -24,16 +24,13 @@ window.INSTALLNINGAR = {
     profileEnkel: "ec_default",
     profileSvar: "ca_default",
 
-    // Andel exakta provfrågor i procent (0–100). Resten blir nya varianter.
-    exactRatio: 20,
-
     // Aktiva arbetsområden. Ta bort en rad för att stänga av området.
+    // Namnen måste stavas exakt som i uppgifter.js (fältet "area").
     activeAreas: [
         "Rörelse & Krafter",
-        "Energi, Arbete & Effekt",
-        "Värme & Termodynamik",
-        "Tryck & Arkimedes princip",
-        //"Impuls & Gravitation"
+        "Arbete, Energi & Effekt",
+        "Kraftmoment & Jämvikt",
+        "Tryck & Gaslagarna"
     ],
 
     // Tidsgräns i minuter (0 = ingen tidsgräns, max 120)
@@ -47,9 +44,6 @@ window.INSTALLNINGAR = {
 
     // Visa klassens topplista (true = ja, false = nej)
     showLeaderboard: true,
-
-    // Visa taggen "Exakt provuppgift" / "Ny variant" i facit (true = ja, false = nej)
-    showSourceTag: true,
 
     // Webbapp-länk till Apps Script som sparar den gemensamma topplistan i
     // Google Kalkylark. Lämna "" för att bara spara resultat i elevens webbläsare.

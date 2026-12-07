@@ -6,13 +6,9 @@
 // ============================================================
 const STORAGE_LB_KEY = "fysik1a_leaderboard_v4";
 
-const ALL_AREAS = [
-    "Rörelse & Krafter",
-    "Energi, Arbete & Effekt",
-    "Värme & Termodynamik",
-    "Tryck & Arkimedes princip",
-    "Impuls & Gravitation"
-];
+// Arbetsområdena hämtas direkt från uppgiftsbanken (uppgifter.js), så att
+// namnen alltid stämmer med de uppgifter som faktiskt finns.
+const ALL_AREAS = [...new Set((window.QUESTION_BANK || []).map(q => q.area))];
 
 const DEFAULT_CONFIG = {
     "title": "Fysik 1a – Provutmaningen",
@@ -21,19 +17,11 @@ const DEFAULT_CONFIG = {
     "countSvar": 10,
     "profileEnkel": "ec_default",
     "profileSvar": "ca_default",
-    "exactRatio": 20,
-    "activeAreas": [
-"Rörelse & Krafter",
-"Energi, Arbete & Effekt",
-"Värme & Termodynamik",
-"Tryck & Arkimedes princip",
-"Impuls & Gravitation"
-    ],
+    "activeAreas": [...ALL_AREAS],
     "timeLimit": 0,
     "tolerance": 0.02,
     "showConstants": true,
     "showLeaderboard": true,
-    "showSourceTag": true,
     "appsScriptUrl": ""
 };
 
@@ -134,7 +122,6 @@ function sanitizeConfig(raw) {
     c.countSvar = Math.max(1, Math.min(15, Number(c.countSvar) || 5));
     c.profileEnkel = ["e_only", "ec_default", "ca_default", "a_focus", "all"].includes(c.profileEnkel) ? c.profileEnkel : "ec_default";
     c.profileSvar = ["e_only", "ec_default", "ca_default", "a_focus", "all"].includes(c.profileSvar) ? c.profileSvar : "ca_default";
-    c.exactRatio = Math.max(0, Math.min(100, Number(c.exactRatio) ?? 20));
     c.activeAreas = Array.isArray(c.activeAreas) && c.activeAreas.length > 0
         ? c.activeAreas.filter(a => ALL_AREAS.includes(a))
         : [...ALL_AREAS];
@@ -143,7 +130,6 @@ function sanitizeConfig(raw) {
     c.tolerance = [0.01, 0.02, 0.05].includes(Number(c.tolerance)) ? Number(c.tolerance) : 0.02;
     c.showConstants = c.showConstants !== false;
     c.showLeaderboard = c.showLeaderboard !== false;
-    c.showSourceTag = c.showSourceTag !== false;
     c.appsScriptUrl = String(c.appsScriptUrl || "").trim();
     return c;
 }
@@ -178,18 +164,13 @@ function buildQuizQuestions(level) {
         pool = [...QUESTION_BANK];
     }
 
-    const desiredExact = Math.round((count * config.exactRatio) / 100);
     const selectedTemplates = [];
     const usedIds = new Set();
 
     for (let i = 0; i < count; i++) {
         const targetArea = areas[i % areas.length];
-        const wantExact = i < desiredExact;
 
-        let candidates = pool.filter(q => q.area === targetArea && q.isExact === wantExact && !usedIds.has(q.id));
-        if (candidates.length === 0) {
-            candidates = pool.filter(q => q.area === targetArea && !usedIds.has(q.id));
-        }
+        let candidates = pool.filter(q => q.area === targetArea && !usedIds.has(q.id));
         if (candidates.length === 0) {
             candidates = pool.filter(q => !usedIds.has(q.id));
         }
@@ -213,7 +194,6 @@ function buildQuizQuestions(level) {
             index: idx,
             templateId: tpl.id,
             area: tpl.area,
-            isExact: tpl.isExact,
             eca: tpl.eca,
             text: inst.text,
             svg: inst.svg || "",
@@ -470,9 +450,6 @@ function submitQuiz(autoSubmitted = false) {
     // Rendera facit
     const facitEl = document.getElementById("res-facit-list");
     facitEl.innerHTML = quizState.questions.map((q, idx) => {
-        const sourceTag = config.showSourceTag
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${q.isExact ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${q.isExact ? 'Exakt provuppgift' : 'Ny variant'}</span>`
-            : "";
 
         const partsHtml = q.parts.map(p => {
             const ev = p.evalRes;
@@ -514,7 +491,6 @@ function submitQuiz(autoSubmitted = false) {
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-extrabold text-sm text-slate-900">Uppgift ${idx + 1}</span>
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs">${esc(q.area)}</span>
-                        ${sourceTag}
                     </div>
                     <span class="text-xs font-mono font-bold text-slate-500">(${q.eca.join("/")})</span>
                 </div>

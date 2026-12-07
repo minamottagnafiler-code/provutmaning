@@ -29,7 +29,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_1",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const vKmh = randChoice([36, 54, 72, 90, 108]);
@@ -52,7 +51,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_2",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const v1Kmh = randChoice([36, 54]);
@@ -88,7 +86,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_3",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const m = randInt(800, 1600);
@@ -110,7 +107,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_4",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const m = randInt(45, 95);
@@ -131,7 +127,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_5",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const m1 = randInt(50, 80);
@@ -164,7 +159,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_6",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const f1 = randInt(3, 8);
@@ -186,7 +180,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_7",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const v1 = randChoice([24, 30, 36]);
@@ -219,7 +212,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_8",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const m = randChoice([1.5, 2.0, 2.5, 3.0]);
@@ -242,7 +234,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_9",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mBlock = randChoice([1.2, 1.5, 1.8, 2.4]);
@@ -265,7 +256,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_10",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const fStatic = randChoice([12, 15, 18, 20]);
@@ -289,7 +279,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_11",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mA = randChoice([0.80, 0.95, 1.10, 1.25]);
@@ -313,7 +302,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_12",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 2, 0],
         generate() {
             const m = randInt(52, 78);
@@ -349,7 +337,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_13",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randChoice([2.0, 2.5, 3.0, 4.0]);
@@ -390,7 +377,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_14",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 3, 0],
         generate() {
             const fb = randChoice([25, 30, 35, 40]);
@@ -425,7 +411,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_15",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const m = randChoice([8, 10, 12, 15]);
@@ -450,7 +435,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_16",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const v1 = randChoice([2, 3, 4]);
@@ -475,7 +459,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_17",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const f1 = randInt(120, 250);
@@ -496,7 +479,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_18",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 1],
         generate() {
             const deg = randChoice([15, 20, 25, 30]);
@@ -530,7 +512,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_19",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const deg = randChoice([18, 22, 26, 30]);
@@ -565,7 +546,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_20",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const m = randInt(900, 1400);
@@ -590,7 +570,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_21",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const t = randChoice([1.8, 2.2, 2.5, 3.0]);
@@ -622,7 +601,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_22",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const v0 = randChoice([12, 15, 18, 20]);
@@ -644,7 +622,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_23",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randInt(55, 85);
@@ -677,7 +654,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_24",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m1 = randChoice([2.0, 3.0, 4.0]);
@@ -710,7 +686,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_25",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const vA = randChoice([4, 5, 6]);
@@ -743,7 +718,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_26",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const m = randInt(40, 75);
@@ -767,7 +741,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_27",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const s1 = randInt(120, 200);
@@ -791,7 +764,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_28",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const m = randInt(1200, 1800);
@@ -816,7 +788,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_29",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const m1 = randChoice([3.0, 4.0, 5.0]);
@@ -849,7 +820,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_30",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const m = randChoice([0.40, 0.50, 0.60]);
@@ -873,7 +843,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_31",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const f1 = randInt(40, 70);
@@ -896,7 +865,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_32",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const mTruck = randInt(12, 20);
@@ -918,7 +886,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_33",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randChoice([0.15, 0.20, 0.25]);
@@ -941,7 +908,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_34",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const m = randInt(15, 30);
@@ -965,7 +931,6 @@ window.QUESTION_BANK = [
     {
         id: "rk_gen_35",
         area: "Rörelse & Krafter",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const v0 = randChoice([8, 10, 12]);
@@ -994,7 +959,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_36",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [3, 0, 0],
         generate() {
             const m = randChoice([0.45, 0.56, 0.72, 0.85]);
@@ -1037,7 +1001,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_37",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const fMili = randInt(18, 36);
@@ -1060,7 +1023,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_38",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const v = randChoice([12, 14, 16, 18, 20]);
@@ -1081,7 +1043,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_39",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const mG = randInt(400, 750);
@@ -1103,7 +1064,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_40",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [3, 0, 0],
         generate() {
             const m = randInt(160, 240);
@@ -1137,7 +1097,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_41",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const m = randInt(1100, 1500);
@@ -1164,7 +1123,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_42",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mG = randChoice([40, 50, 65, 80]);
@@ -1188,7 +1146,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_43",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [2, 1, 0],
         generate() {
             const h = randChoice([250, 300, 330, 380]);
@@ -1223,7 +1180,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_44",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const m = randInt(12, 20);
@@ -1252,7 +1208,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_45",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const h = randChoice([8, 10, 12, 15]);
@@ -1278,7 +1233,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_46",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const epA = randChoice([1.0, 1.5, 2.0]);
@@ -1302,7 +1256,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_47",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const f = randInt(120, 240);
@@ -1325,7 +1278,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_48",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randInt(55, 80);
@@ -1350,7 +1302,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_49",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const pKw = randChoice([15, 22, 30, 45]);
@@ -1373,7 +1324,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_50",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randInt(60, 85);
@@ -1397,7 +1347,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_51",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const m = randInt(50, 75);
@@ -1420,7 +1369,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_52",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const m = randInt(50, 75);
@@ -1443,7 +1391,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_53",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const k = randInt(200, 500);
@@ -1466,7 +1413,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_54",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const k = randChoice([300, 400, 500]);
@@ -1491,7 +1437,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_55",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const k = randChoice([400, 600, 800]);
@@ -1516,7 +1461,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_56",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const m = randInt(800, 1200);
@@ -1539,7 +1483,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_57",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randChoice([0.020, 0.025, 0.030]);
@@ -1565,7 +1508,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_58",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const pKw = randChoice([120, 150, 180]);
@@ -1589,7 +1531,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_59",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const l = randChoice([1.5, 2.0, 2.5]);
@@ -1612,7 +1553,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_60",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const pW = randChoice([60, 100, 150, 200]);
@@ -1645,7 +1585,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_61",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const m = randInt(55, 75);
@@ -1668,7 +1607,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_62",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const m = randInt(60, 80);
@@ -1692,7 +1630,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_63",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const flow = randChoice([40, 50, 60]); // m^3/s
@@ -1716,7 +1653,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_64",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const x1 = randChoice([3.0, 4.0, 5.0]);
@@ -1738,7 +1674,6 @@ window.QUESTION_BANK = [
     {
         id: "ae_gen_65",
         area: "Arbete, Energi & Effekt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const m = randChoice([0.50, 0.80, 1.0]);
@@ -1770,7 +1705,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_66",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const lCm = randChoice([25, 30, 36, 40]);
@@ -1806,7 +1740,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_67",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const mDad = randInt(68, 84);
@@ -1829,7 +1762,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_68",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const fgPlank = randChoice([60, 80, 90, 120]);
@@ -1853,7 +1785,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_69",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mBeam = randInt(12, 24);
@@ -1888,7 +1819,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_70",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mRulerG = randChoice([80, 100, 120]);
@@ -1911,7 +1841,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_71",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const m = randChoice([4.0, 5.0, 6.0]);
@@ -1935,7 +1864,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_72",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const fWheel = randInt(350, 550);
@@ -1958,7 +1886,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_73",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const f1 = randInt(15, 30);
@@ -1981,7 +1908,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_74",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const mPlank = randInt(15, 25);
@@ -2006,7 +1932,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_75",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const mDoor = randInt(18, 30);
@@ -2029,7 +1954,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_76",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const mArm = randChoice([3.2, 3.6, 4.0]);
@@ -2054,7 +1978,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_77",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const f = randInt(40, 90);
@@ -2076,7 +1999,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_78",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const f1 = randInt(25, 45);
@@ -2099,7 +2021,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_79",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 2],
         generate() {
             const mCar = randInt(1200, 1600);
@@ -2122,7 +2043,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_80",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const mLadder = randInt(12, 20);
@@ -2147,7 +2067,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_81",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 1, 0],
         generate() {
             const m1 = randChoice([1.5, 2.0, 2.5]);
@@ -2172,7 +2091,6 @@ window.QUESTION_BANK = [
     {
         id: "km_gen_82",
         area: "Kraftmoment & Jämvikt",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const width = randChoice([0.60, 0.80]);
@@ -2201,7 +2119,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_83",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [2, 0, 0],
         generate() {
             const m = randInt(12, 28);
@@ -2226,7 +2143,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_84",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const depth = randChoice([12, 18, 25, 35]);
@@ -2259,7 +2175,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_85",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 2, 2],
         generate() {
             const v1 = randChoice([15, 18, 22, 25]); // cm^3
@@ -2287,7 +2202,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_86",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 0, 4],
         generate() {
             // Identisk typ som v-t-graf för fallande vikt i vatten -> bestäm densitet!
@@ -2319,7 +2233,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_87",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const vDm3 = randChoice([2.0, 2.5, 3.0, 4.0]);
@@ -2342,7 +2255,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_88",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const fAir = randChoice([18.0, 22.0, 25.0]);
@@ -2376,7 +2288,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_89",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const p1Kpa = randChoice([200, 240, 280]);
@@ -2399,7 +2310,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_90",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const p1 = randChoice([100, 120, 150]);
@@ -2422,7 +2332,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_91",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const area = randChoice([2.5, 3.0, 4.0]); // m^2
@@ -2447,7 +2356,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_92",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const a1Cm2 = randChoice([12, 15, 20]);
@@ -2470,7 +2378,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_93",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const v = randChoice([400, 500, 600]); // m^3
@@ -2494,7 +2401,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_94",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const v1 = randChoice([1.2, 1.5, 2.0]);
@@ -2517,7 +2423,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_95",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const l = randChoice([1.2, 1.5, 2.0]);
@@ -2541,7 +2446,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_96",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 2, 0],
         generate() {
             const pKpa = randChoice([250, 300, 350]);
@@ -2564,7 +2468,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_97",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 1, 0],
         generate() {
             const m = randChoice([0.60, 0.80, 1.00]);
@@ -2588,7 +2491,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_98",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 0, 3],
         generate() {
             const p0Kpa = 101.3;
@@ -2612,7 +2514,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_99",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [1, 0, 0],
         generate() {
             const dCm = randChoice([8.0, 10.0, 12.0]);
@@ -2635,7 +2536,6 @@ window.QUESTION_BANK = [
     {
         id: "ta_gen_100",
         area: "Tryck & Gaslagarna",
-        isExact: false,
         eca: [0, 1, 2],
         generate() {
             const rhoWood = randChoice([600, 700, 750]);
