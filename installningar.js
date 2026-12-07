@@ -24,7 +24,8 @@ window.INSTALLNINGAR = {
     profileEnkel: "ec_default",
     profileSvar: "ca_default",
 
-    // Aktiva arbetsområden. Ta bort en rad för att stänga av området.
+    // Arbetsområden som eleverna kan välja bland på startskärmen.
+    // Ta bort en rad för att området inte ska gå att välja.
     // Namnen måste stavas exakt som i uppgifter.js (fältet "area").
     activeAreas: [
         "Rörelse & Krafter",
@@ -32,6 +33,11 @@ window.INSTALLNINGAR = {
         "Kraftmoment & Jämvikt",
         "Tryck & Gaslagarna"
     ],
+
+    // Förvalda områden: de som är ikryssade när eleven öppnar sidan.
+    // Eleven kan själv kryssa i/ur. Lämna [] för att förvälja alla aktiva områden.
+    // Exempel: defaultAreas: ["Rörelse & Krafter", "Kraftmoment & Jämvikt"],
+    defaultAreas: [],
 
     // Tidsgräns i minuter (0 = ingen tidsgräns, max 120)
     timeLimit: 0,

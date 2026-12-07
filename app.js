@@ -18,6 +18,7 @@ const DEFAULT_CONFIG = {
     "profileEnkel": "ec_default",
     "profileSvar": "ca_default",
     "activeAreas": [...ALL_AREAS],
+    "defaultAreas": [],
     "timeLimit": 0,
     "tolerance": 0.02,
     "showConstants": true,
@@ -26,6 +27,7 @@ const DEFAULT_CONFIG = {
 };
 
 let config = sanitizeConfig(window.INSTALLNINGAR);
+let selectedAreas = [...config.defaultAreas];
 let activeLbTab = "enkel";
 let quizState = null;
 let timerInterval = null;
@@ -48,6 +50,19 @@ function randInt(min, max) {
 
 function randChoice(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Djurnamn som anonyma elever får i topplistan
+const ANON_ANIMALS = [
+    "🦊 Räv", "🐻 Björn", "🐺 Varg", "🦌 Älg", "🦉 Uggla", "🦔 Igelkott", "🦫 Bäver", "🐿️ Ekorre",
+    "🐇 Hare", "🦦 Utter", "🦡 Grävling", "🐗 Vildsvin", "🦅 Örn", "🦆 Anka", "🦢 Svan", "🐸 Groda",
+    "🐢 Sköldpadda", "🐬 Delfin", "🐳 Val", "🦭 Säl", "🐧 Pingvin", "🦒 Giraff", "🐘 Elefant", "🦘 Känguru",
+    "🐨 Koala", "🐼 Panda", "🦁 Lejon", "🐯 Tiger", "🐆 Leopard", "🦓 Zebra", "🦛 Flodhäst", "🦏 Noshörning",
+    "🐙 Bläckfisk", "🦀 Krabba", "🦋 Fjäril", "🐝 Bi", "🐞 Nyckelpiga", "🦜 Papegoja", "🦩 Flamingo", "🐪 Kamel"
+];
+
+function randomAnimalName() {
+    return randChoice(ANON_ANIMALS);
 }
 
 function roundToSigFigs(num, sigFigs) {
@@ -126,6 +141,11 @@ function sanitizeConfig(raw) {
         ? c.activeAreas.filter(a => ALL_AREAS.includes(a))
         : [...ALL_AREAS];
     if (c.activeAreas.length === 0) c.activeAreas = [...ALL_AREAS];
+    // Förvalda områden: måste vara aktiva. Tomt = alla aktiva områden.
+    c.defaultAreas = Array.isArray(c.defaultAreas)
+        ? c.defaultAreas.filter(a => c.activeAreas.includes(a))
+        : [];
+    if (c.defaultAreas.length === 0) c.defaultAreas = [...c.activeAreas];
     c.timeLimit = Math.max(0, Math.min(120, Number(c.timeLimit) || 0));
     c.tolerance = [0.01, 0.02, 0.05].includes(Number(c.tolerance)) ? Number(c.tolerance) : 0.02;
     c.showConstants = c.showConstants !== false;
@@ -154,7 +174,7 @@ function matchesProfile(eca, profile) {
 function buildQuizQuestions(level) {
     const count = level === "enkel" ? config.countEnkel : config.countSvar;
     const profile = level === "enkel" ? config.profileEnkel : config.profileSvar;
-    const areas = config.activeAreas.length > 0 ? config.activeAreas : ALL_AREAS;
+    const areas = selectedAreas.length > 0 ? [...selectedAreas] : [...config.activeAreas];
 
     let pool = QUESTION_BANK.filter(q => areas.includes(q.area) && matchesProfile(q.eca, profile));
     if (pool.length === 0) {
@@ -216,6 +236,32 @@ function showView(viewId) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function renderAreaPicker() {
+    const areasEl = document.getElementById("start-areas-pills");
+    areasEl.innerHTML = config.activeAreas.map((a, i) => {
+        const on = selectedAreas.includes(a);
+        const cls = on
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50";
+        return `<button type="button" data-area-idx="${i}" aria-pressed="${on}" class="px-3.5 py-2 rounded-xl border-2 font-bold text-xs sm:text-sm transition ${cls}">${on ? "✓ " : ""}${esc(a)}</button>`;
+    }).join("");
+
+    areasEl.querySelectorAll("[data-area-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const area = config.activeAreas[Number(btn.dataset.areaIdx)];
+            selectedAreas = selectedAreas.includes(area)
+                ? selectedAreas.filter(x => x !== area)
+                : [...selectedAreas, area];
+            renderAreaPicker();
+        });
+    });
+
+    const none = selectedAreas.length === 0;
+    document.getElementById("start-areas-warning").classList.toggle("hidden", !none);
+    document.getElementById("btn-start-enkel").disabled = none;
+    document.getElementById("btn-start-svar").disabled = none;
+}
+
 function renderStartScreen() {
     document.title = config.title;
     document.getElementById("hdr-title").textContent = config.title;
@@ -226,10 +272,7 @@ function renderStartScreen() {
         ? config.welcomeMessage
         : "Välj svårighetsnivå nedan för att starta. Varje omgång slumpar nya fysikuppgifter och testar både räkning och värdesiffror. Facit visas först efter inlämning, då du även kan spara ditt resultat till klassens topplista.";
 
-    const areasEl = document.getElementById("start-areas-pills");
-    areasEl.innerHTML = config.activeAreas.map(a =>
-        `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs">${esc(a)}</span>`
-    ).join("");
+    renderAreaPicker();
 
     const timeEl = document.getElementById("start-timelimit-info");
     if (config.timeLimit > 0) {
@@ -298,6 +341,7 @@ function startTimer() {
 }
 
 function startQuiz(level) {
+    if (selectedAreas.length === 0) return;
     const questions = buildQuizQuestions(level);
     quizState = {
         level,
@@ -441,6 +485,7 @@ function submitQuiz(autoSubmitted = false) {
     // Återställ namn/klass-formulär efter inlämning
     document.getElementById("res-input-name").value = "";
     document.getElementById("res-input-class").value = "";
+    document.getElementById("res-input-anon").checked = false;
     const saveBtn = document.getElementById("btn-save-score");
     saveBtn.disabled = false;
     saveBtn.classList.remove("opacity-50");
@@ -674,6 +719,15 @@ document.getElementById('btn-close-constants').addEventListener('click', () => {
     document.getElementById('constants-drawer').classList.add('hidden');
 });
 
+document.getElementById('btn-areas-all').addEventListener('click', () => {
+    selectedAreas = [...config.activeAreas];
+    renderAreaPicker();
+});
+document.getElementById('btn-areas-none').addEventListener('click', () => {
+    selectedAreas = [];
+    renderAreaPicker();
+});
+
 document.getElementById('btn-start-enkel').addEventListener('click', () => startQuiz('enkel'));
 document.getElementById('btn-start-svar').addEventListener('click', () => startQuiz('svar'));
 
@@ -712,15 +766,25 @@ document.getElementById('form-save-score').addEventListener('submit', async e =>
     const klass = document.getElementById('res-input-class').value.trim();
     if (!name || !klass) return;
 
+    const anonymous = document.getElementById('res-input-anon').checked;
+    const displayName = anonymous ? randomAnimalName() : name;
+
+    // Publik post: det här syns i topplistan (och sparas i elevens webbläsare).
+    // "name" är alltid det som visas, alltså djuret om eleven valt anonym.
     const entry = {
-        name,
+        name: displayName,
         klass,
         level: quizState.level,
         percent: quizState.result.percent,
         ecaText: quizState.result.ecaText,
         seconds: quizState.elapsedSeconds,
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
+        anonymous
     };
+
+    // Post till kalkylarket: samma som ovan + elevens riktiga namn så att läraren ser det.
+    // Apps Script ska bara skicka tillbaka de publika fälten (se apps-script.gs).
+    const sheetEntry = { ...entry, realName: name };
 
     const list = loadLeaderboard();
     list.push(entry);
@@ -734,10 +798,11 @@ document.getElementById('form-save-score').addEventListener('submit', async e =>
     msg.textContent = "⏳ Sparar resultat...";
     msg.classList.remove('hidden');
 
-    const sentRemote = await postScoreToSheet(entry);
+    const sentRemote = await postScoreToSheet(sheetEntry);
+    const shownAs = anonymous ? `Du syns som ${displayName}` : `${name} (${klass})`;
     msg.textContent = sentRemote
-        ? `✅ Sparat i klassens gemensamma topplista! ${name} (${klass}) är nu registrerad.`
-        : `✅ Sparat lokalt! ${name} (${klass}) är nu registrerad på topplistan.`;
+        ? `✅ Sparat i klassens gemensamma topplista! ${shownAs} är nu registrerad.`
+        : `✅ Sparat lokalt! ${shownAs} är nu registrerad på topplistan.`;
 });
 
 document.getElementById('btn-play-again').addEventListener('click', () => {

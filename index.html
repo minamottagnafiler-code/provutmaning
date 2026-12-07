@@ -74,19 +74,29 @@
                 <h2 id="start-title" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Fysik 1a – Provutmaningen</h2>
                 <p id="start-welcome" class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">Välj svårighetsnivå nedan för att starta. Varje omgång slumpar nya fysikuppgifter och testar både räkning och värdesiffror. Facit visas först efter inlämning, då du även kan spara ditt resultat till klassens topplista.</p>
 
-                <!-- Aktiva områden -->
-                <div class="mt-4 flex flex-wrap gap-1.5" id="start-areas-pills"></div>
+                <!-- Områdesval -->
+                <div class="mt-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="text-sm font-extrabold text-slate-900">Välj område</h3>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btn-areas-all" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] transition">Välj alla</button>
+                            <button type="button" id="btn-areas-none" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] transition">Rensa</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="start-areas-pills"></div>
+                    <p id="start-areas-warning" class="hidden mt-2 text-xs font-bold text-rose-700">Välj minst ett område för att kunna starta.</p>
+                </div>
 
                 <!-- Tidsgräns-info -->
                 <div id="start-timelimit-info" class="hidden mt-4"><span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold"></span></div>
 
                 <!-- Nivåkort (Enbart Enkel och Svår) -->
                 <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button type="button" id="btn-start-enkel" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 hover:border-emerald-500 hover:shadow-md transition flex items-center justify-center text-center">
+                    <button type="button" id="btn-start-enkel" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 hover:border-emerald-500 hover:shadow-md transition flex items-center justify-center text-center disabled:opacity-40 disabled:cursor-not-allowed">
                         <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight">Enkel</span>
                     </button>
 
-                    <button type="button" id="btn-start-svar" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border-2 border-indigo-200 hover:border-indigo-500 hover:shadow-md transition flex items-center justify-center text-center">
+                    <button type="button" id="btn-start-svar" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border-2 border-indigo-200 hover:border-indigo-500 hover:shadow-md transition flex items-center justify-center text-center disabled:opacity-40 disabled:cursor-not-allowed">
                         <span class="text-xl sm:text-2xl font-black text-indigo-800 tracking-tight">Svår</span>
                     </button>
                 </div>
@@ -174,12 +184,18 @@
                 <div id="res-save-lb-box" class="mt-6 pt-6 border-t border-slate-200">
                     <h3 class="text-sm font-extrabold text-slate-900 mb-1">🏆 Spara ditt resultat till klassens topplista</h3>
                     <p class="text-xs text-slate-500 mb-3">Fyll i ditt namn och din klass nedan för att registrera poängen.</p>
-                    <form id="form-save-score" class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="res-input-name" required="" maxlength="30" placeholder="Ditt namn (t.ex. Alex S)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
-                        <input type="text" id="res-input-class" required="" maxlength="15" placeholder="Klass (t.ex. NA25A)" class="sm:w-40 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
-                        <button type="submit" id="btn-save-score" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
-                            Spara resultat
-                        </button>
+                    <form id="form-save-score" class="space-y-2.5">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="res-input-name" required="" maxlength="30" placeholder="Ditt namn (t.ex. Alex S)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                            <input type="text" id="res-input-class" required="" maxlength="15" placeholder="Klass (t.ex. NA25A)" class="sm:w-40 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-500">
+                            <button type="submit" id="btn-save-score" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                                Spara resultat
+                            </button>
+                        </div>
+                        <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                            <input type="checkbox" id="res-input-anon" class="mt-0.5 w-4 h-4 rounded border-slate-300">
+                            <span><strong class="text-slate-800">Anonym</strong> – visa ett slumpat djur i stället för mitt namn i topplistan. Din lärare ser fortfarande ditt riktiga namn.</span>
+                        </label>
                     </form>
                     <p id="res-save-msg" class="hidden mt-2 text-xs font-bold text-emerald-700"></p>
                 </div>
