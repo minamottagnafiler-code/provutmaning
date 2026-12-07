@@ -53,5 +53,6 @@ window.INSTALLNINGAR = {
 
     // Webbapp-länk till Apps Script som sparar den gemensamma topplistan i
     // Google Kalkylark. Lämna "" för att bara spara resultat i elevens webbläsare.
-    appsScriptUrl: "https://script.google.com/a/macros/skola.lund.se/s/AKfycbylVW_JrXN6x3G0uOpvKG7D9Se2H1zj7k8ZZCbMteMfNvSvpQKsTl2AqWGbGjXpMg4/exec"
+    appsScriptUrl: "https://script.google.com/macros/s/AKfycbzS-MM1k2OEpSdujG4D8nOOfpP1HEF2Fp6IOeGP-RNm1935ctOIuubJTE41GJtvGtvM/exec"
+    
 };
