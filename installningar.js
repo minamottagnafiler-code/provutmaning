@@ -13,7 +13,7 @@ window.INSTALLNINGAR = {
 
     // Antal uppgifter per omgång (1–15)
     countEnkel: 10,
-    countSvar: 10,
+    countSvar: 11,
 
     // Svårighetsprofil per nivå. Välj en av:
     //   "e_only"     = endast E-nivå
@@ -33,7 +33,7 @@ window.INSTALLNINGAR = {
         "Energi, Arbete & Effekt",
         "Värme & Termodynamik",
         "Tryck & Arkimedes princip",
-        "Impuls & Gravitation"
+        //"Impuls & Gravitation"
     ],
 
     // Tidsgräns i minuter (0 = ingen tidsgräns, max 120)
